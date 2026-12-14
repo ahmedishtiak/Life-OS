@@ -1360,6 +1360,158 @@ body::before {
 
 /* ── Today · Parking quick reference ─────────────────────────────── */
 /* ── Today · Finnish language café widget ────────────────────────── */
+/* ── Today · Daily routine widget ─────────────────────────────── */
+.daily-card {
+  border-left: 3px solid var(--sage);
+}
+.daily-card .card-label > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.daily-streak {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--terra);
+  font-weight: 500;
+}
+.daily-progress {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+  font-variant-numeric: tabular-nums;
+}
+.daily-edit-btn {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-mute);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all .12s ease;
+}
+.daily-edit-btn:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.daily-body {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.daily-row {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--rule-soft);
+  transition: opacity .15s ease;
+}
+.daily-row:last-child { border-bottom: 0; }
+.daily-row.is-done .daily-title {
+  text-decoration: line-through;
+  color: var(--ink-mute);
+}
+.daily-row.is-done .daily-icon { opacity: 0.4; }
+.daily-check {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.daily-check-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--paper);
+  transition: all .12s ease;
+}
+.daily-check:hover .daily-check-box {
+  border-color: var(--sage);
+}
+.daily-row.is-done .daily-check-box {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: var(--paper);
+}
+.daily-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+.daily-title {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.daily-remove {
+  background: transparent;
+  border: 0;
+  color: var(--ink-mute);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 6px;
+  display: none;
+  transition: color .12s ease;
+}
+.daily-remove:hover { color: var(--rust); }
+.daily-card.is-editing .daily-remove { display: inline-block; }
+.daily-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-soft);
+  display: none;
+}
+.daily-card.is-editing .daily-footer { display: block; }
+.daily-add-btn {
+  background: transparent;
+  border: 1px dashed var(--rule);
+  color: var(--ink-mute);
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  cursor: pointer;
+  width: 100%;
+  transition: all .12s ease;
+}
+.daily-add-btn:hover {
+  border-color: var(--sage);
+  color: var(--sage);
+  border-style: solid;
+}
+.daily-empty {
+  color: var(--ink-mute);
+  font-style: italic;
+  text-align: center;
+  padding: 16px 0;
+  font-size: 13px;
+}
+
 .langclub-card {
   border-left: 3px solid var(--amber);
 }
@@ -1685,6 +1837,44 @@ body::before {
   color: var(--paper);
 }
 /* Notes blocks inside the schedule widget */
+/* Collapsible "more" section inside the schedule widget */
+.schedule-more {
+  margin-top: 14px;
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 12px;
+}
+.schedule-more-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  transition: color .12s ease;
+}
+.schedule-more-summary::-webkit-details-marker { display: none; }
+.schedule-more-summary:hover { color: var(--ink); }
+.schedule-more-chevron {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1;
+  transition: transform .18s ease;
+}
+.schedule-more[open] > .schedule-more-summary > .schedule-more-chevron {
+  transform: rotate(90deg);
+}
+.schedule-more-body {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
 .schedule-notes-section {
   margin-top: 14px;
   padding: 10px 12px;
@@ -2131,6 +2321,7 @@ footer a:hover { color: var(--ink); border-color: var(--ink); }
 
     <div id="welcome-panel"></div>
     <div id="today-schedules"></div>
+    <div id="today-daily"></div>
 
     <!-- Watch these · deadlines coming up (full-width, top-of-fold priority) -->
     <div class="card tinted" style="margin-bottom: 32px;">
@@ -3174,10 +3365,20 @@ function renderTodaySchedules() {
           </div>
         </div>
         <div class="schedule-today-content">${scheduleContent}</div>
-        ${biweeklyHtml}
-        ${standingHtml}
-        ${dayNotesHtml}
-        ${shiftHtml}
+        ${(biweeklyHtml || standingHtml || dayNotesHtml || shiftHtml) ? `
+          <details class="schedule-more">
+            <summary class="schedule-more-summary">
+              <span class="schedule-more-chevron">›</span>
+              <span>Shift details, notes &amp; breakdown</span>
+            </summary>
+            <div class="schedule-more-body">
+              ${biweeklyHtml}
+              ${standingHtml}
+              ${dayNotesHtml}
+              ${shiftHtml}
+            </div>
+          </details>
+        ` : ''}
       </div>
     `;
   }).filter(Boolean);
@@ -3444,6 +3645,131 @@ function renderParkingMapBody(entry) {
   `;
 }
 
+// ── Daily routine · everyday checklist ────────────────────────────
+// Items are stored in data.dailyRoutine; checks are per-day in data.meta.dailyChecks
+// Resets every day — yesterday's completion history is kept for streak tracking.
+const DEFAULT_DAILY_ROUTINE = [
+  { id: 'd-fi-study',  title: 'Study Finnish · Opiskele suomea (30 min)', icon: '🇫🇮' },
+  { id: 'd-course',    title: 'Complete course module · one lesson or task', icon: '🎓' },
+  { id: 'd-fi-speak',  title: 'Speak Finnish out loud · 10 min',          icon: '🗣️' },
+  { id: 'd-tf-read',   title: 'Trade finance / CDCS reading · 15 min',   icon: '📘' },
+  { id: 'd-li',        title: 'LinkedIn — one meaningful action',         icon: '💼' },
+  { id: 'd-walk',      title: 'Walk / move · 30 min',                     icon: '🚶' },
+  { id: 'd-water',     title: 'Hydrate · 2 L water',                       icon: '💧' }
+];
+
+function ensureDailyRoutineSeed() {
+  if (!Array.isArray(data.dailyRoutine)) {
+    data.dailyRoutine = DEFAULT_DAILY_ROUTINE.slice();
+    saveData();
+  }
+  if (!data.meta.dailyChecks || typeof data.meta.dailyChecks !== 'object') {
+    data.meta.dailyChecks = {};
+    saveData();
+  }
+}
+
+function toggleDailyCheck(itemId) {
+  ensureDailyRoutineSeed();
+  const key = todayISO();
+  if (!data.meta.dailyChecks[key]) data.meta.dailyChecks[key] = {};
+  data.meta.dailyChecks[key][itemId] = !data.meta.dailyChecks[key][itemId];
+  saveData();
+  const el = document.getElementById('today-daily');
+  if (el) el.innerHTML = renderTodayDaily();
+}
+
+function addDailyItem() {
+  ensureDailyRoutineSeed();
+  const title = prompt('New daily item (short description):');
+  if (!title || !title.trim()) return;
+  data.dailyRoutine.push({ id: 'd-' + uid(), title: title.trim(), icon: '•' });
+  saveData();
+  const el = document.getElementById('today-daily');
+  if (el) el.innerHTML = renderTodayDaily();
+}
+
+function removeDailyItem(itemId) {
+  ensureDailyRoutineSeed();
+  if (!confirm('Remove this daily item?')) return;
+  data.dailyRoutine = data.dailyRoutine.filter(x => x.id !== itemId);
+  saveData();
+  const el = document.getElementById('today-daily');
+  if (el) el.innerHTML = renderTodayDaily();
+}
+
+function toggleDailyEditMode() {
+  const card = document.querySelector('.daily-card');
+  if (card) card.classList.toggle('is-editing');
+}
+
+// Compute streak: count back from today while every day has all items checked
+function computeDailyStreak() {
+  if (!data.dailyRoutine || data.dailyRoutine.length === 0) return 0;
+  const checks = data.meta.dailyChecks || {};
+  let streak = 0;
+  const cursor = new Date();
+  cursor.setHours(0, 0, 0, 0);
+  for (let i = 0; i < 365; i++) {
+    const key = toLocalISO(cursor);
+    const day = checks[key] || {};
+    const allDone = data.dailyRoutine.every(it => day[it.id]);
+    if (allDone) streak++;
+    else break;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+
+function renderTodayDaily() {
+  ensureDailyRoutineSeed();
+  const key = todayISO();
+  const today = data.meta.dailyChecks[key] || {};
+  const items = data.dailyRoutine;
+  const doneCount = items.filter(it => today[it.id]).length;
+  const total = items.length;
+  const percent = total === 0 ? 0 : Math.round(doneCount / total * 100);
+  const streak = computeDailyStreak();
+
+  const rows = items.map(it => {
+    const done = !!today[it.id];
+    return `
+      <div class="daily-row${done ? ' is-done' : ''}">
+        <button class="daily-check" onclick="toggleDailyCheck('${it.id}')" aria-label="${done ? 'Mark undone' : 'Mark done'}">
+          <span class="daily-check-box">${done ? '✓' : ''}</span>
+        </button>
+        <span class="daily-icon" aria-hidden="true">${escapeHtml(it.icon || '•')}</span>
+        <span class="daily-title">${escapeHtml(it.title)}</span>
+        <button class="daily-remove" onclick="removeDailyItem('${it.id}')" aria-label="Remove" title="Remove">×</button>
+      </div>`;
+  }).join('');
+
+  const streakBadge = streak > 0
+    ? `<span class="daily-streak">🔥 ${streak}d streak</span>`
+    : '';
+
+  return `
+    <div class="card daily-card" style="margin-bottom: 24px;">
+      <div class="card-label">
+        <span><span class="accent"></span>Daily routine</span>
+        <span>
+          ${streakBadge}
+          <span class="daily-progress">${doneCount}/${total} · ${percent}%</span>
+          <button class="daily-edit-btn" onclick="toggleDailyEditMode()" title="Edit list" aria-label="Edit list">✎</button>
+        </span>
+      </div>
+      <div class="daily-body">
+        ${total === 0
+          ? '<div class="daily-empty">No daily items yet. Tap the ✎ pencil above to add some.</div>'
+          : rows}
+      </div>
+      <div class="daily-footer">
+        <button class="daily-add-btn" onclick="addDailyItem()">+ Add item</button>
+      </div>
+    </div>
+  `;
+}
+
 function renderToday() {
   // Quote
   const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
@@ -3470,6 +3796,7 @@ function renderToday() {
   }
 
   document.getElementById('today-schedules').innerHTML = renderTodaySchedules();
+  document.getElementById('today-daily').innerHTML = renderTodayDaily();
   document.getElementById('today-langclub').innerHTML = renderTodayLanguageClub();
   renderThreeThings();
   renderExpiryToday();
